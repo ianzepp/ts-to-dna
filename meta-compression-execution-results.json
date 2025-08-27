@@ -1,0 +1,274 @@
+[
+  {
+    "testCase": {
+      "name": "Simple Addition",
+      "typescript": "function add(a: number, b: number) { return a + b; }",
+      "testCall": "add(5, 3)",
+      "expectedOutput": 8,
+      "category": "arithmetic"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 8,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 52,
+      "wasmDnaLength": 116,
+      "metaCompressedLength": 106,
+      "totalReduction": 49.03846153846154,
+      "dnaLevelReduction": 8.62068965517241
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 86"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Multiplication",
+      "typescript": "function multiply(x: number, y: number) { return x * y; }",
+      "testCall": "multiply(4, 7)",
+      "expectedOutput": 28,
+      "category": "arithmetic"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 28,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 57,
+      "wasmDnaLength": 116,
+      "metaCompressedLength": 106,
+      "totalReduction": 53.50877192982456,
+      "dnaLevelReduction": 8.62068965517241
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 86"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Complex Calculation",
+      "typescript": "function calculate(a: number, b: number) { return (a + b) * 2 - 1; }",
+      "testCall": "calculate(3, 4)",
+      "expectedOutput": 13,
+      "category": "complex"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 13,
+      "error": null
+    },
+    "metaCompressedExecution": {
+      "success": true,
+      "result": 0,
+      "error": null
+    },
+    "compressionStats": {
+      "originalLength": 68,
+      "wasmDnaLength": 156,
+      "metaCompressedLength": 136,
+      "totalReduction": 50,
+      "dnaLevelReduction": 12.82051282051282
+    },
+    "passed": false,
+    "issues": [
+      "Meta-compressed result 0 != original 13"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Conditional Logic",
+      "typescript": "function isEven(n: number) { return n % 2 === 0; }",
+      "testCall": "isEven(6)",
+      "expectedOutput": true,
+      "category": "logic"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": true,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 50,
+      "wasmDnaLength": 148,
+      "metaCompressedLength": 130,
+      "totalReduction": 35,
+      "dnaLevelReduction": 12.16216216216216
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 110"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "String Length",
+      "typescript": "function getLength(s: string) { return s.length; }",
+      "testCall": "getLength(\"hello\")",
+      "expectedOutput": 5,
+      "category": "string"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 5,
+      "error": null
+    },
+    "metaCompressedExecution": {
+      "success": true,
+      "result": 0,
+      "error": null
+    },
+    "compressionStats": {
+      "originalLength": 50,
+      "wasmDnaLength": 156,
+      "metaCompressedLength": 136,
+      "totalReduction": 31.999999999999996,
+      "dnaLevelReduction": 12.82051282051282
+    },
+    "passed": false,
+    "issues": [
+      "Meta-compressed result 0 != original 5"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Math Operations",
+      "typescript": "function square(n: number) { return n * n; }",
+      "testCall": "square(9)",
+      "expectedOutput": 81,
+      "category": "arithmetic"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 81,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 44,
+      "wasmDnaLength": 116,
+      "metaCompressedLength": 106,
+      "totalReduction": 39.77272727272727,
+      "dnaLevelReduction": 8.62068965517241
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 86"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Multiple Parameters",
+      "typescript": "function average(a: number, b: number, c: number) { return (a + b + c) / 3; }",
+      "testCall": "average(10, 20, 30)",
+      "expectedOutput": 20,
+      "category": "complex"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 20,
+      "error": null
+    },
+    "metaCompressedExecution": {
+      "success": true,
+      "result": 0,
+      "error": null
+    },
+    "compressionStats": {
+      "originalLength": 77,
+      "wasmDnaLength": 156,
+      "metaCompressedLength": 136,
+      "totalReduction": 55.84415584415585,
+      "dnaLevelReduction": 12.82051282051282
+    },
+    "passed": false,
+    "issues": [
+      "Meta-compressed result 0 != original 20"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Zero Handling",
+      "typescript": "function addOne(n: number) { return n + 1; }",
+      "testCall": "addOne(0)",
+      "expectedOutput": 1,
+      "category": "edge"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": 1,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 44,
+      "wasmDnaLength": 116,
+      "metaCompressedLength": 106,
+      "totalReduction": 39.77272727272727,
+      "dnaLevelReduction": 8.62068965517241
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 86"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Negative Numbers",
+      "typescript": "function negate(n: number) { return -n; }",
+      "testCall": "negate(42)",
+      "expectedOutput": -42,
+      "category": "edge"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": -42,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 41,
+      "wasmDnaLength": 100,
+      "metaCompressedLength": 94,
+      "totalReduction": 42.6829268292683,
+      "dnaLevelReduction": 6.000000000000005
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 74"
+    ]
+  },
+  {
+    "testCase": {
+      "name": "Boolean Return",
+      "typescript": "function isPositive(n: number) { return n > 0; }",
+      "testCall": "isPositive(5)",
+      "expectedOutput": true,
+      "category": "logic"
+    },
+    "originalExecution": {
+      "success": true,
+      "result": true,
+      "error": null
+    },
+    "metaCompressedExecution": null,
+    "compressionStats": {
+      "originalLength": 48,
+      "wasmDnaLength": 116,
+      "metaCompressedLength": 106,
+      "totalReduction": 44.791666666666664,
+      "dnaLevelReduction": 8.62068965517241
+    },
+    "passed": false,
+    "issues": [
+      "Test execution failed: DNA sequence length must be divisible by 4, got 86"
+    ]
+  }
+]

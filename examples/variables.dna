@@ -1,0 +1,14 @@
+# TypeScript to DNA Encoding
+# Source: variables.ts
+# Length: 260 bases (65 bytes)
+# U32 Aligned: Yes
+# Validation: Valid
+# Warnings: GC content 61.2% is outside optimal range (40-60%)
+
+# Original TypeScript:
+# const name: string = "Alice";
+# let age: number = 25;
+# const isActive: boolean = true;
+
+# DNA Sequence (starts with safe GAGGACAC instead of dangerous AAAA):
+GAGGACACACACAAAGAGGAAGATCGTGCGACCGTCCGCCACCGCCACACACAACAACCGCGAGATTGATCACAACCGTACGGCCGATCGCCACCGCCAGACACAAACAGGAAGAGCGACCGCTCGCCACCGCCACACACAACCACCGCGAGATTCATCCACGCACCGCCAGACACAAAGAGGAAGCTCGGCCTATCAACCGATCTCACGGCCTCGCGCCACCGCCACACACAACGACCGCGAGACACATTAACCGCCAG

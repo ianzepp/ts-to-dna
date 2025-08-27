@@ -1,0 +1,30 @@
+{
+  "name": "ts-to-dna",
+  "version": "1.0.0",
+  "description": "TypeScript to DNA sequence encoder using paired motif structure",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli/cli.ts",
+    "decode-and-run": "tsx src/cli/decode-and-run.ts",
+    "test": "vitest",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ts-morph": "^21.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "tsx": "^4.6.0",
+    "vitest": "^1.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0"
+  },
+  "keywords": ["typescript", "dna", "encoding", "bioinformatics"],
+  "author": "",
+  "license": "MIT"
+}

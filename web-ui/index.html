@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript to DNA Encoder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧬 TypeScript to DNA Encoder</h1>
+            <p>Convert TypeScript code to biologically-safe DNA sequences</p>
+            <div class="status">Status: <span id="encoder-status">Initializing...</span></div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('encode')">Encode (TS → DNA)</button>
+            <button class="tab-button" onclick="switchTab('decode')">Decode (DNA → TS)</button>
+        </div>
+
+        <!-- Encode Tab -->
+        <div id="encode-tab" class="tab-content active">
+            <div class="input-section">
+                <h3>TypeScript Input</h3>
+                <textarea id="typescript-input" placeholder="Paste your TypeScript code here..."></textarea>
+            </div>
+
+            <div class="options-section">
+                <h3>Compression Options</h3>
+                <div class="compression-options">
+                    <label>
+                        <input type="radio" name="compression" value="basic" checked>
+                        <span>Basic</span> - Lossless preservation (0% compression)
+                    </label>
+                    <label>
+                        <input type="radio" name="compression" value="identifier">
+                        <span>Identifier</span> - Variable name compression (30-65%)
+                    </label>
+                    <label>
+                        <input type="radio" name="compression" value="lossy">
+                        <span>Lossy</span> - TypeScript → JavaScript (72%+ compression)
+                    </label>
+                    <label>
+                        <input type="radio" name="compression" value="wasm">
+                        <span>WASM</span> - Bytecode compression (95%+ compression)
+                    </label>
+                </div>
+
+                <div class="cdna-option">
+                    <label>
+                        <input type="checkbox" id="use-cdna">
+                        Use cDNA compression
+                    </label>
+                </div>
+
+                <button id="encode-button" onclick="encodeTypescript()">🧬 Encode to DNA</button>
+            </div>
+
+            <div class="output-section">
+                <h3>DNA Output</h3>
+                <div class="dna-stats">
+                    <span id="compression-stats"></span>
+                </div>
+                <textarea id="dna-output" readonly placeholder="DNA sequence will appear here..."></textarea>
+                <button onclick="copyToClipboard('dna-output')">📋 Copy DNA</button>
+            </div>
+        </div>
+
+        <!-- Decode Tab -->
+        <div id="decode-tab" class="tab-content">
+            <div class="input-section">
+                <h3>DNA Input</h3>
+                <textarea id="dna-input" placeholder="Paste your DNA sequence here..."></textarea>
+            </div>
+
+            <div class="options-section">
+                <button id="decode-button" onclick="decodeTypescript()">🔬 Decode to TypeScript</button>
+            </div>
+
+            <div class="output-section">
+                <h3>TypeScript Output</h3>
+                <div class="decode-stats">
+                    <span id="decode-info"></span>
+                </div>
+                <textarea id="typescript-output" readonly placeholder="Decoded TypeScript will appear here..."></textarea>
+                <button onclick="copyToClipboard('typescript-output')">📋 Copy TypeScript</button>
+            </div>
+        </div>
+
+        <!-- DNA Analysis Section -->
+        <div class="analysis-section">
+            <h3>🔬 DNA Sequence Analysis</h3>
+            <div id="dna-breakdown" class="breakdown-content">
+                <p>Encode some TypeScript to see the DNA sequence breakdown...</p>
+            </div>
+        </div>
+
+        <!-- Examples Section -->
+        <div class="examples-section">
+            <h3>📝 Quick Examples</h3>
+            <div class="example-buttons">
+                <button onclick="loadExample('hello-world')">Hello World</button>
+                <button onclick="loadExample('function')">Function</button>
+                <button onclick="loadExample('class')">Class</button>
+                <button onclick="loadExample('complex')">Complex Logic</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="simple-encoder.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+[
+  {
+    "testCase": {
+      "level": 1,
+      "name": "Constant Return",
+      "input": "function test() { return 42; }",
+      "expectedPattern": {},
+      "expectedOutput": 42,
+      "description": "Simple function returning a constant"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction() {\n  return 42\n}",
+      "compressionRatio": 23.3,
+      "dnaLength": 108,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 0 parameters",
+        "2. i32.const (0x41) - Body length: 9",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction() {\n  return 42\n}",
+      "compressionRatio": 23.3,
+      "dnaLength": 108,
+      "bytecodeSize": 23
+    }
+  },
+  {
+    "testCase": {
+      "level": 1,
+      "name": "No Return",
+      "input": "function empty() { }",
+      "expectedPattern": {},
+      "description": "Empty function with no return"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction() { return 0; }",
+      "compressionRatio": 0,
+      "dnaLength": 136,
+      "issues": [
+        "Very low compression ratio: 0%",
+        "DNA sequence too long: 136 bases for 20 chars"
+      ]
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. i32.const (0x41) - Code length: 14",
+        "2. i32.const (0x41) - Code byte 0: 102",
+        "3. i32.const (0x41) - Code byte 1: 117",
+        "4. i32.const (0x41) - Code byte 2: 110",
+        "5. i32.const (0x41) - Code byte 3: 99"
+      ],
+      "executableJS": "function wasmFunction() { return 0; }",
+      "compressionRatio": 0,
+      "dnaLength": 136,
+      "bytecodeSize": 30
+    }
+  },
+  {
+    "testCase": {
+      "level": 2,
+      "name": "Identity Function",
+      "input": "function identity(x) { return x; }",
+      "expectedPattern": {},
+      "expectedOutput": "param0",
+      "description": "Function returning its parameter"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0) {\n  return x\n}",
+      "compressionRatio": 38.2,
+      "dnaLength": 100,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 1 parameters",
+        "2. i32.const (0x41) - Body length: 8",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0) {\n  return x\n}",
+      "compressionRatio": 38.2,
+      "dnaLength": 100,
+      "bytecodeSize": 21
+    }
+  },
+  {
+    "testCase": {
+      "level": 2,
+      "name": "Constant Addition",
+      "input": "function addTen(x) { return x + 10; }",
+      "expectedPattern": {},
+      "expectedOutput": "param + 10",
+      "description": "Function adding constant to parameter"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0) {\n  return x+10\n}",
+      "compressionRatio": 27,
+      "dnaLength": 124,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 1 parameters",
+        "2. i32.const (0x41) - Body length: 11",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0) {\n  return x+10\n}",
+      "compressionRatio": 27,
+      "dnaLength": 124,
+      "bytecodeSize": 27
+    }
+  },
+  {
+    "testCase": {
+      "level": 3,
+      "name": "Addition",
+      "input": "function add(a, b) { return a + b; }",
+      "expectedPattern": {},
+      "expectedOutput": "addition operation",
+      "description": "Basic addition of two parameters"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0, param1) {\n  return a...",
+      "compressionRatio": 30.6,
+      "dnaLength": 116,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 2 parameters",
+        "2. i32.const (0x41) - Body length: 10",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0, param1) {\n  return a...",
+      "compressionRatio": 30.6,
+      "dnaLength": 116,
+      "bytecodeSize": 25
+    }
+  },
+  {
+    "testCase": {
+      "level": 3,
+      "name": "Multiplication",
+      "input": "function multiply(x, y) { return x * y; }",
+      "expectedPattern": {},
+      "expectedOutput": "multiplication operation",
+      "description": "Basic multiplication of two parameters"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0, param1) {\n  return x...",
+      "compressionRatio": 39,
+      "dnaLength": 116,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 2 parameters",
+        "2. i32.const (0x41) - Body length: 10",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0, param1) {\n  return x...",
+      "compressionRatio": 39,
+      "dnaLength": 116,
+      "bytecodeSize": 25
+    }
+  },
+  {
+    "testCase": {
+      "level": 3,
+      "name": "Subtraction",
+      "input": "function subtract(a, b) { return a - b; }",
+      "expectedPattern": {},
+      "expectedOutput": "subtraction operation",
+      "description": "Basic subtraction of two parameters"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0, param1) {\n  return a...",
+      "compressionRatio": 39,
+      "dnaLength": 116,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 2 parameters",
+        "2. i32.const (0x41) - Body length: 10",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0, param1) {\n  return a...",
+      "compressionRatio": 39,
+      "dnaLength": 116,
+      "bytecodeSize": 25
+    }
+  },
+  {
+    "testCase": {
+      "level": 3,
+      "name": "Division",
+      "input": "function divide(x, y) { return x / y; }",
+      "expectedPattern": {},
+      "expectedOutput": "division operation",
+      "description": "Basic division of two parameters"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0, param1) {\n  return x...",
+      "compressionRatio": 35.9,
+      "dnaLength": 116,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 2 parameters",
+        "2. i32.const (0x41) - Body length: 10",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0, param1) {\n  return x...",
+      "compressionRatio": 35.9,
+      "dnaLength": 116,
+      "bytecodeSize": 25
+    }
+  },
+  {
+    "testCase": {
+      "level": 4,
+      "name": "Compound Expression",
+      "input": "function calc(x, y) { return x * y + 10; }",
+      "expectedPattern": {},
+      "expectedOutput": "complex arithmetic with params",
+      "description": "Multiplication followed by addition - tests expression parsing limits"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0, param1) {\n  return x...",
+      "compressionRatio": 26.2,
+      "dnaLength": 140,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 2 parameters",
+        "2. i32.const (0x41) - Body length: 13",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0, param1) {\n  return x...",
+      "compressionRatio": 26.2,
+      "dnaLength": 140,
+      "bytecodeSize": 31
+    }
+  },
+  {
+    "testCase": {
+      "level": 4,
+      "name": "Three Operations",
+      "input": "function formula(a, b, c) { return a + b * c; }",
+      "expectedPattern": {},
+      "expectedOutput": "three parameter function",
+      "description": "Mixed addition and multiplication with three parameters"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction(param0, param1, param2) {\n  ...",
+      "compressionRatio": 38.3,
+      "dnaLength": 132,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 3 parameters",
+        "2. i32.const (0x41) - Body length: 12",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction(param0, param1, param2) {\n  ...",
+      "compressionRatio": 38.3,
+      "dnaLength": 132,
+      "bytecodeSize": 29
+    }
+  },
+  {
+    "testCase": {
+      "level": 5,
+      "name": "Large Numbers",
+      "input": "function bigNum() { return 999999; }",
+      "expectedPattern": {},
+      "expectedOutput": 999999,
+      "description": "Function returning large constant"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction() {\n  return 999999\n}",
+      "compressionRatio": 13.9,
+      "dnaLength": 140,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 0 parameters",
+        "2. i32.const (0x41) - Body length: 13",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction() {\n  return 999999\n}",
+      "compressionRatio": 13.9,
+      "dnaLength": 140,
+      "bytecodeSize": 31
+    }
+  },
+  {
+    "testCase": {
+      "level": 5,
+      "name": "Negative Numbers",
+      "input": "function negative() { return -42; }",
+      "expectedPattern": {},
+      "expectedOutput": -42,
+      "description": "Function returning negative constant"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction() {\n  return-42\n}",
+      "compressionRatio": 34.3,
+      "dnaLength": 108,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 0 parameters",
+        "2. i32.const (0x41) - Body length: 9",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction() {\n  return-42\n}",
+      "compressionRatio": 34.3,
+      "dnaLength": 108,
+      "bytecodeSize": 23
+    }
+  },
+  {
+    "testCase": {
+      "level": 5,
+      "name": "Zero Return",
+      "input": "function zero() { return 0; }",
+      "expectedPattern": {},
+      "expectedOutput": 0,
+      "description": "Function returning zero"
+    },
+    "evaluation": {
+      "passed": true,
+      "actualOutput": "function wasmFunction() {\n  return 0\n}",
+      "compressionRatio": 27.6,
+      "dnaLength": 100,
+      "issues": []
+    },
+    "wasmOutput": {
+      "instructions": [
+        "1. block (0x02) - Function with 0 parameters",
+        "2. i32.const (0x41) - Body length: 8",
+        "3. i32.const (0x41) - Body byte 0: 114",
+        "4. i32.const (0x41) - Body byte 1: 101",
+        "5. i32.const (0x41) - Body byte 2: 116"
+      ],
+      "executableJS": "function wasmFunction() {\n  return 0\n}",
+      "compressionRatio": 27.6,
+      "dnaLength": 100,
+      "bytecodeSize": 21
+    }
+  }
+]
